@@ -10,7 +10,7 @@
     <EnableTrimAnalyzer Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">true</EnableTrimAnalyzer>
 
     <PackageId>Glesity.Wasm.Data.Abstractions</PackageId>
-    <Version>0.1.0-alpha</Version>
+    <Version>0.2.0-alpha</Version>
     <Authors>Glesity</Authors>
     <Company>Glesity</Company>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
