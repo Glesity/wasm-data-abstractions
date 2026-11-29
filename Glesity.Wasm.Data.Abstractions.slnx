@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Glesity.Wasm.Data.Abstractions/Glesity.Wasm.Data.Abstractions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Glesity.Wasm.Data.Abstractions.Tests/Glesity.Wasm.Data.Abstractions.Tests.csproj" />
+  </Folder>
+</Solution>
