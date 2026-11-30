@@ -17,7 +17,7 @@
 
     <!-- NuGet Package Metadata -->
     <PackageId>Glesity.Wasm.Data.Abstractions</PackageId>
-    <Version>0.3.0-alpha</Version>
+    <Version>0.3.0-alpha.1</Version>
     <Authors>Glesity</Authors>
     <Description>Zero-reflection, NativeAOT-compatible data access abstractions, attributes, value converters, and repository contracts for .NET WebAssembly (wasi-wasm).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
