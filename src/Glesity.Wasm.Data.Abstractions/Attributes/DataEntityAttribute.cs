@@ -1,7 +1,7 @@
 namespace Glesity.Wasm.Data.Abstractions;
 
 /// <summary>
-/// Marks a class, record, or struct as a database entity for source-generated repository mapping.
+/// Marks a class, record, or struct as a database entity for source-generated repository and context mapping.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = false, Inherited = false)]
 public sealed class DataEntityAttribute : Attribute

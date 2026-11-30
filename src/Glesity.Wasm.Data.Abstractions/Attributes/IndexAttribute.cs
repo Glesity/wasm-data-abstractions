@@ -1,7 +1,7 @@
 namespace Glesity.Wasm.Data.Abstractions;
 
 /// <summary>
-/// Creates a database index on the column and generates typed lookup helpers (<c>FindBy*</c>, <c>ListBy*</c>, <c>DeleteBy*</c>).
+/// Declares a database index created during schema initialization and migrations.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter, AllowMultiple = true, Inherited = false)]
 public sealed class IndexAttribute : Attribute
@@ -12,7 +12,7 @@ public sealed class IndexAttribute : Attribute
     public string? Name { get; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to create a <c>UNIQUE</c> index and generate a single-result <c>FindBy&lt;Property&gt;</c> method.
+    /// Gets or sets a value indicating whether the index enforces uniqueness (<c>CREATE UNIQUE INDEX</c>).
     /// </summary>
     public bool IsUnique { get; set; }
 
