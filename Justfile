@@ -8,7 +8,9 @@ build:
     dotnet build src/Glesity.Wasm.Data.Abstractions/Glesity.Wasm.Data.Abstractions.csproj -c {{configuration}}
 
 test:
-    dotnet test tests/Glesity.Wasm.Data.Abstractions.Tests/Glesity.Wasm.Data.Abstractions.Tests.csproj -c {{configuration}}
+    dotnet build src/Glesity.Wasm.Data.Abstractions/Glesity.Wasm.Data.Abstractions.csproj -f netstandard2.0 -c Release
+    dotnet test -c Release
+    dotnet pack src/Glesity.Wasm.Data.Abstractions/Glesity.Wasm.Data.Abstractions.csproj -c Release -o artifacts/nupkg
 
 pack: test
     mkdir -p "{{nupkgs_dir}}"

@@ -1,6 +1,9 @@
 namespace Glesity.Wasm.Data.Abstractions;
 
-[AttributeUsage(AttributeTargets.Property, Inherited = false, AllowMultiple = false)]
+/// <summary>
+/// Excludes a property from database column mapping.
+/// </summary>
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
 public sealed class IgnoreAttribute : Attribute
 {
 }

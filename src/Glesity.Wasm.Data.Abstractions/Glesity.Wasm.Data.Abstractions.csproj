@@ -3,31 +3,34 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;net11.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
-    <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
 
-    <IsAotCompatible Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">true</IsAotCompatible>
-    <EnableTrimAnalyzer Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">true</EnableTrimAnalyzer>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
+    <!-- NativeAOT & Trimming static analysis (active on net11.0) -->
+    <IsTrimmable Condition="'$(TargetFramework)' == 'net11.0'">true</IsTrimmable>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net11.0'">true</IsAotCompatible>
+    <EnableTrimAnalyzer Condition="'$(TargetFramework)' == 'net11.0'">true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer Condition="'$(TargetFramework)' == 'net11.0'">true</EnableAotAnalyzer>
+
+    <!-- NuGet Package Metadata -->
     <PackageId>Glesity.Wasm.Data.Abstractions</PackageId>
-    <Version>0.2.0-alpha</Version>
+    <Version>0.3.0-alpha</Version>
     <Authors>Glesity</Authors>
-    <Company>Glesity</Company>
+    <Description>Zero-reflection, NativeAOT-compatible data access abstractions, attributes, value converters, and repository contracts for .NET WebAssembly (wasi-wasm).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Glesity/wasm-data-abstractions</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Glesity/wasm-data-abstractions</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Description>Zero-reflection, NativeAOT-compatible data attributes and repository abstractions shared.</Description>
-    <PackageTags>wasm;wasi;nativeaot;aot;abstractions;sqlite;postgresql;redis;data</PackageTags>
+    <PackageTags>wasm;wasi;aot;nativeaot;sqlite;database;repository;abstractions</PackageTags>
   </PropertyGroup>
-  
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />
-    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0"/>
-  </ItemGroup>
 
-  <ItemGroup>
-    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  <!-- Polyfills required for ValueTask and IAsyncEnumerable on netstandard2.0 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.0" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
   </ItemGroup>
 
 </Project>

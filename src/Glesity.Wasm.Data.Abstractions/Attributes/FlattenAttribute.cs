@@ -1,11 +1,24 @@
 namespace Glesity.Wasm.Data.Abstractions;
 
 /// <summary>
-/// Flattens a struct or value object's public fields/properties into individual
-/// prefixed columns (e.g., <c>pos_x</c>, <c>pos_y</c>, <c>pos_z</c>).
+/// Expands the fields or properties of a <see langword="struct"/> or <see langword="struct?"/> into individual table columns.
 /// </summary>
-[AttributeUsage(AttributeTargets.Property)]
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
 public sealed class FlattenAttribute : Attribute
 {
-    public string? Prefix { get; set; }
+    private string? _prefix;
+
+    /// <summary>
+    /// Gets or sets the column name prefix. If <see langword="null"/>, the <c>snake_case</c> property name is used.
+    /// </summary>
+    public string? Prefix
+    {
+        get => _prefix;
+        set
+        {
+            if (value is not null)
+                ValidationHelpers.ThrowIfNullOrWhiteSpace(value, nameof(Prefix));
+            _prefix = value;
+        }
+    }
 }

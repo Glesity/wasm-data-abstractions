@@ -1,17 +1,39 @@
 namespace Glesity.Wasm.Data.Abstractions;
 
-[AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, Inherited = false, AllowMultiple = false)]
+/// <summary>
+/// Marks a class, record, or struct as a database entity for source-generated repository mapping.
+/// </summary>
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = false, Inherited = false)]
 public sealed class DataEntityAttribute : Attribute
 {
-    public string Name { get; }
+    private string? _schema;
 
-    public string? Schema { get; set; }
+    /// <summary>
+    /// Gets the database table name.
+    /// </summary>
+    public string TableName { get; }
 
-    public DataEntityAttribute(string name)
+    /// <summary>
+    /// Gets or sets the optional database schema name (e.g., <c>public</c> for PostgreSQL).
+    /// </summary>
+    public string? Schema
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Entity name cannot be empty.", nameof(name));
+        get => _schema;
+        set
+        {
+            if (value is not null)
+                ValidationHelpers.ThrowIfNullOrWhiteSpace(value, nameof(Schema));
+            _schema = value;
+        }
+    }
 
-        Name = name;
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DataEntityAttribute"/> class.
+    /// </summary>
+    /// <param name="tableName">The non-empty database table name.</param>
+    public DataEntityAttribute(string tableName)
+    {
+        ValidationHelpers.ThrowIfNullOrWhiteSpace(tableName, nameof(tableName));
+        TableName = tableName;
     }
 }

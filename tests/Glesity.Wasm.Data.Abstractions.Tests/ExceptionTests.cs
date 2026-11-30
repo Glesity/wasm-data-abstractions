@@ -3,48 +3,39 @@ namespace Glesity.Wasm.Data.Abstractions.Tests;
 public sealed class ExceptionTests
 {
     [Fact]
-    public void WasmDataException_StoresErrorCodeAndTransientFlag()
+    public void Exception_Hierarchy_Is_Consistent()
     {
-        var ex = new WasmDataException("Database is locked", errorCode: "SQLITE_BUSY", isTransient: true);
-
-        Assert.Equal("Database is locked", ex.Message);
-        Assert.Equal("SQLITE_BUSY", ex.ErrorCode);
-        Assert.True(ex.IsTransient);
+        Assert.IsAssignableFrom<Exception>(new WasmDataException());
+        Assert.IsAssignableFrom<WasmDataException>(new WasmDataConnectionException());
+        Assert.IsAssignableFrom<WasmDataException>(new WasmDataConstraintException());
+        Assert.IsAssignableFrom<WasmDataConstraintException>(new WasmDataConflictException());
+        Assert.IsAssignableFrom<WasmDataException>(new WasmDataTimeoutException());
+        Assert.IsAssignableFrom<WasmDataException>(new WasmDataTransactionException());
     }
 
     [Fact]
-    public void WasmDataConnectionException_DefaultsToTransient()
+    public void Exceptions_Preserve_ErrorCode_ProviderErrorCode_And_InnerException()
     {
-        var inner = new TimeoutException("Socket timed out");
-        var ex = new WasmDataConnectionException("Failed to connect to Postgres", inner, errorCode: "08006");
+        var inner = new InvalidOperationException("low-level failure");
 
-        Assert.IsType<WasmDataException>(ex, exactMatch: false);
-        Assert.Same(inner, ex.InnerException);
-        Assert.Equal("08006", ex.ErrorCode);
-        Assert.True(ex.IsTransient);
-    }
+        var constraint = new WasmDataConflictException(
+            "Duplicate key",
+            errorCode: 2067,
+            innerException: inner,
+            providerErrorCode: "SQLITE_CONSTRAINT_UNIQUE");
 
-    [Fact]
-    public void WasmDataConstraintException_IsNeverTransientAndCapturesConstraintName()
-    {
-        var ex = new WasmDataConstraintException(
-            "Duplicate key value violates unique constraint",
-            constraintName: "idx_username",
-            errorCode: "23505");
+        Assert.Equal("Duplicate key", constraint.Message);
+        Assert.Equal(2067, constraint.ErrorCode);
+        Assert.Equal("SQLITE_CONSTRAINT_UNIQUE", constraint.ProviderErrorCode);
+        Assert.Same(inner, constraint.InnerException);
 
-        Assert.IsAssignableFrom<WasmDataException>(ex);
-        Assert.Equal("idx_username", ex.ConstraintName);
-        Assert.Equal("23505", ex.ErrorCode);
-        Assert.False(ex.IsTransient);
-    }
+        var txEx = new WasmDataTransactionException("Already committed", errorCode: 1, providerErrorCode: "25P01");
+        Assert.Equal(1, txEx.ErrorCode);
+        Assert.Equal("25P01", txEx.ProviderErrorCode);
 
-    [Fact]
-    public void WasmDataTransactionException_InheritsFromWasmDataException()
-    {
-        var ex = new WasmDataTransactionException("Transaction already committed", errorCode: "25000");
-
-        Assert.IsType<WasmDataException>(ex, exactMatch: false);
-        Assert.Equal("25000", ex.ErrorCode);
-        Assert.False(ex.IsTransient);
+        var timeoutEx = new WasmDataTimeoutException("Busy timeout", errorCode: 5, innerException: inner, providerErrorCode: "SQLITE_BUSY");
+        Assert.Equal(5, timeoutEx.ErrorCode);
+        Assert.Equal("SQLITE_BUSY", timeoutEx.ProviderErrorCode);
+        Assert.Same(inner, timeoutEx.InnerException);
     }
 }
