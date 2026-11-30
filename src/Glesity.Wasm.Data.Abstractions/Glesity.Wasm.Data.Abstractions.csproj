@@ -17,7 +17,7 @@
 
     <!-- NuGet Package Metadata -->
     <PackageId>Glesity.Wasm.Data.Abstractions</PackageId>
-    <Version>0.3.0-alpha.1</Version>
+    <Version>0.3.0-alpha.2</Version>
     <Authors>Glesity</Authors>
     <Description>Zero-reflection, NativeAOT-compatible data access abstractions, attributes, value converters, and repository contracts for .NET WebAssembly (wasi-wasm).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -25,12 +25,17 @@
     <RepositoryUrl>https://github.com/Glesity/wasm-data-abstractions</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>wasm;wasi;aot;nativeaot;sqlite;database;repository;abstractions</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <!-- Polyfills required for ValueTask and IAsyncEnumerable on netstandard2.0 -->
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="9.0.0" />
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
